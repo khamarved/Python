@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>StayNest Visit Confirmation</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f6f5; padding: 20px;">
+
+    <div style="max-width: 650px; margin: auto; background: white; padding: 25px; border-radius: 10px;">
+
+        <h1 style="color: #3b5d50;">StayNest</h1>
+
+        <h2>Visit Request Confirmation</h2>
+
+        <p>Hello <strong>{{ visitor_name }}</strong>,</p>
+
+        <p>Your visit request has been received successfully.</p>
+
+        <p><strong>Visit Date:</strong> {{ visit_date }}</p>
+        <p><strong>Number of People:</strong> {{ people_count }}</p>
+
+        <h3 style="color: #3b5d50;">Explore Available PGs</h3>
+
+        <table border="1" cellpadding="10" cellspacing="0"
+               style="width: 100%; border-collapse: collapse;">
+
+            <thead style="background-color: #3b5d50; color: white;">
+                <tr>
+                    <th>PG Name</th>
+                    <th>Locality</th>
+                    <th>Monthly Rent</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for pg in pgs %}
+                <tr>
+                    <td>{{ pg.name }}</td>
+                    <td>{{ pg.locality }}</td>
+                    <td>₹{{ pg.monthly_rent }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3">No PGs available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        <p style="margin-top: 25px;">
+            Thank you for choosing StayNest!
+        </p>
+
+        <p style="color: #777;">StayNest Team</p>
+
+    </div>
+
+</body>
+</html>

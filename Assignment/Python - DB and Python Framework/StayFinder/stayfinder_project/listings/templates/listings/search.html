@@ -1,0 +1,90 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<h1>Search PGs</h1>
+
+<form method="GET" action="{% url 'pg_search' %}">
+
+    <label>Search PG Name or Locality:</label>
+    <input
+        type="text"
+        name="q"
+        value="{{ q }}"
+        placeholder="Enter PG name or locality"
+    >
+
+    <br><br>
+
+    <label>Gender:</label>
+
+    <select name="gender">
+        <option value="">All</option>
+
+        <option value="Boys" {% if gender == 'Boys' %}selected{% endif %}>
+            Boys
+        </option>
+
+        <option value="Girls" {% if gender == 'Girls' %}selected{% endif %}>
+            Girls
+        </option>
+
+        <option value="Any" {% if gender == 'Any' %}selected{% endif %}>
+            Any
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Maximum Rent:</label>
+
+    <input
+        type="number"
+        name="max_rent"
+        value="{{ max_rent }}"
+        placeholder="Enter maximum rent"
+        min="0"
+    >
+
+    <br><br>
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'pg_search' %}">Clear Search</a>
+
+</form>
+
+<hr>
+
+<h2>Search Results</h2>
+
+{% for pg in pgs %}
+
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px;">
+
+        <h3>
+            <a href="{% url 'pg_detail' pk=pg.pk %}">
+                {{ pg.name }}
+            </a>
+        </h3>
+
+        <p>Locality: {{ pg.locality.name }}</p>
+
+        <p>City: {{ pg.locality.city }}</p>
+
+        <p>Monthly Rent: ₹{{ pg.monthly_rent }}</p>
+
+        <p>Gender: {{ pg.gender_type }}</p>
+
+        <p>Available Beds: {{ pg.available_beds }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No PGs found.</p>
+
+{% endfor %}
+
+{% endblock %}

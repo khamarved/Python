@@ -1,0 +1,48 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<h1>Locality Overview</h1>
+
+{% for locality in localities %}
+
+    <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+
+        <h2>{{ locality.name }}, {{ locality.city }}</h2>
+
+        <h3>Available PGs</h3>
+
+        {% for pg in locality.pg_set.all %}
+
+            <div style="padding: 10px; border-bottom: 1px solid #ddd;">
+
+                <h4>
+                    <a href="{% url 'pg_detail' pk=pg.pk %}">
+                        {{ pg.name }}
+                    </a>
+                </h4>
+
+                <p>Monthly Rent: ₹{{ pg.monthly_rent }}</p>
+
+                <p>Gender: {{ pg.gender_type }}</p>
+
+                <p>Available Beds: {{ pg.available_beds }}</p>
+
+            </div>
+
+        {% empty %}
+
+            <p>No PGs available in this locality.</p>
+
+        {% endfor %}
+
+    </div>
+
+{% empty %}
+
+    <p>No localities available.</p>
+
+{% endfor %}
+
+{% endblock %}

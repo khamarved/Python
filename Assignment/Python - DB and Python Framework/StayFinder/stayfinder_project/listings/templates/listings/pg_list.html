@@ -1,0 +1,100 @@
+
+{% extends 'listings/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>Available PGs</h1>
+
+<a href="{% url 'add_pg' %}">Add PG</a>
+
+<br><br>
+
+{% csrf_token %}
+
+<div id="msg" style="display: none; margin-bottom: 15px; font-weight: bold;"></div>
+
+<table class="pg-table">
+    <tr>
+        <th>PG Photo</th>
+        <th>PG Name</th>
+        <th>Locality</th>
+        <th>Monthly Rent</th>
+        <th>Gender Type</th>
+        <th>Available Beds</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for pg in pgs %}
+    <tr>
+        <td>
+            {% if pg.photo %}
+                <img src="{{ pg.photo.url }}"
+                     alt="{{ pg.name }}"
+                     width="80"
+                     height="80"
+                     style="object-fit: cover;">
+            {% else %}
+                No photo
+            {% endif %}
+        </td>
+
+        <td>
+            <a href="{% url 'pg_detail' pk=pg.pk %}">
+                {{ pg.name }}
+            </a>
+        </td>
+
+        <td>{{ pg.locality.name }}</td>
+
+        {% if pg.monthly_rent > 8000 %}
+            <td class="costly">₹{{ pg.monthly_rent }}</td>
+        {% else %}
+            <td>₹{{ pg.monthly_rent }}</td>
+        {% endif %}
+
+        <td>{{ pg.gender_type }}</td>
+
+        <td>
+            <span id="beds-{{ pg.pk }}">
+                {{ pg.available_beds }}
+            </span>
+
+            <br>
+
+            <input
+                type="number"
+                id="beds-input-{{ pg.pk }}"
+                min="0"
+                max="20"
+                value="{{ pg.available_beds }}"
+                style="width: 65px;"
+            >
+
+            <button
+                type="button"
+                class="save-beds"
+                data-pk="{{ pg.pk }}"
+            >
+                Save
+            </button>
+        </td>
+
+        <td>
+            <a href="{% url 'edit_pg' pk=pg.pk %}">Edit</a>
+            |
+            <a href="{% url 'delete_pg' pk=pg.pk %}">Delete</a>
+        </td>
+    </tr>
+
+    {% empty %}
+    <tr>
+        <td colspan="7">No PGs available.</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<script src="{% static 'listings/js/beds.js' %}" defer></script>
+
+{% endblock %}

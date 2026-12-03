@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tenant Dashboard - StayNest</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #29483c;
+        }
+
+        .pg-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .rent {
+            color: #3b5d50;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .beds {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Tenant Dashboard</h1>
+
+    <h2>Top 5 Cheapest PGs</h2>
+
+    {% if pgs %}
+
+        {% for pg in pgs %}
+
+        <div class="pg-card">
+
+            <h2>{{ pg.name }}</h2>
+
+            <p>
+                <strong>Locality:</strong>
+                {{ pg.locality }}
+            </p>
+
+            <p class="rent">
+                Monthly Rent: ₹{{ pg.monthly_rent }}
+            </p>
+
+            <p class="beds">
+                Available Beds: {{ pg.available_beds }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No PGs with available beds found.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

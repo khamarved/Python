@@ -1,0 +1,51 @@
+
+{% extends 'listings/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>PG Details</h1>
+
+<div class="pg-details">
+
+    <h2>{{ pg.name }}</h2>
+
+    <p><strong>PG ID:</strong> {{ pg.id }}</p>
+
+    <p><strong>Locality:</strong> {{ pg.locality.name }}</p>
+
+    <p><strong>City:</strong> {{ pg.locality.city }}</p>
+
+    <p><strong>Monthly Rent:</strong> ₹{{ pg.monthly_rent }}</p>
+
+    <p><strong>Gender Type:</strong> {{ pg.gender_type }}</p>
+
+    <p><strong>Available Beds:</strong> {{ pg.available_beds }}</p>
+
+    <p><strong>PG Photo:</strong></p>
+
+    {% if pg.photo %}
+        <img src="{{ pg.photo.url }}"
+             alt="{{ pg.name }}"
+             width="200"
+             height="200"
+             style="object-fit: cover;">
+    {% else %}
+        <p>No photo available</p>
+    {% endif %}
+
+    <br><br>
+
+    <button id="yearlyRentButton" data-rent="{{ pg.monthly_rent }}">
+        Show yearly rent
+    </button>
+
+    <p id="yearlyRentResult"></p>
+
+    <a href="{% url 'pg_list' %}">Back to PG List</a>
+
+</div>
+
+<script src="{% static 'listings/js/yearly_rent.js' %}" defer></script>
+
+{% endblock %}

@@ -1,0 +1,69 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<h1>PG Statistics</h1>
+
+<h2>Overall Rent Statistics</h2>
+
+<table class="pg-table">
+
+    <tr>
+        <th>Statistic</th>
+        <th>Amount</th>
+    </tr>
+
+    <tr>
+        <td>Total PGs</td>
+        <td>{{ stats.total_pgs }}</td>
+    </tr>
+
+    <tr>
+        <td>Average Monthly Rent</td>
+        <td>₹{{ stats.monthly_rent__avg|floatformat:0 }}</td>
+    </tr>
+
+    <tr>
+        <td>Minimum Monthly Rent</td>
+        <td>₹{{ stats.monthly_rent__min|floatformat:0 }}</td>
+    </tr>
+
+    <tr>
+        <td>Maximum Monthly Rent</td>
+        <td>₹{{ stats.monthly_rent__max|floatformat:0 }}</td>
+    </tr>
+
+</table>
+
+<br>
+
+<h2>PG Count by Locality</h2>
+
+<table class="pg-table">
+
+    <tr>
+        <th>Locality</th>
+        <th>City</th>
+        <th>Total PGs</th>
+    </tr>
+
+    {% for locality in localities %}
+
+    <tr>
+        <td>{{ locality.name }}</td>
+        <td>{{ locality.city }}</td>
+        <td>{{ locality.pg_count }}</td>
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="3">No localities available.</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

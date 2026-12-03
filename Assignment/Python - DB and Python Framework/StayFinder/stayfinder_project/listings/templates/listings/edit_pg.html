@@ -1,0 +1,22 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<h1>Edit PG</h1>
+
+<h2>{{ pg.name }}</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Update PG</button>
+
+</form>
+
+<a href="{% url 'pg_detail' pk=pg.pk %}">Cancel</a>
+
+{% endblock %}
