@@ -1,0 +1,237 @@
+
+{
+  "info": {
+    "name": "Suraksha Vaccination Centre API",
+    "description": "Postman collection for Q1 to Q11 assessment tests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "staff_username",
+      "value": "staff_demo"
+    },
+    {
+      "key": "staff_password",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Q1 - Slots Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/slots/?page=2"
+      }
+    },
+    {
+      "name": "Q2 - Filter and Ordering",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/slots/?type=2&ordering=-seats"
+      }
+    },
+    {
+      "name": "Q3 - Book Flu Vaccine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 1,\n  \"name\": \"Aman\",\n  \"phone\": \"9876543210\",\n  \"qty\": 2,\n  \"home\": false\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q4 - Book Child Vaccine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 2,\n  \"name\": \"Bela\",\n  \"phone\": \"9123456780\",\n  \"qty\": 2,\n  \"home\": true\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q5 - Book Travel Vaccine",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 3,\n  \"name\": \"Chirag\",\n  \"phone\": \"9876500011\",\n  \"qty\": 3,\n  \"home\": false\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q6 - Check Insufficient Seats",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 2,\n  \"name\": \"Disha\",\n  \"phone\": \"9988776655\",\n  \"qty\": 4,\n  \"home\": false\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q7 - Check Maximum Booking Limit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 6,\n  \"name\": \"Esha\",\n  \"phone\": \"9988776655\",\n  \"qty\": 5,\n  \"home\": false\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q8 - Check Invalid Phone Number",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"slot\": 1,\n  \"name\": \"Farhan\",\n  \"phone\": \"12345\",\n  \"qty\": 1,\n  \"home\": false\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q9 - Unauthenticated Bookings Request",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q9 - Generate Authentication Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    pm.collectionVariables.set('token', pm.response.json().token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "{{staff_username}}"
+            },
+            {
+              "key": "password",
+              "value": "{{staff_password}}"
+            }
+          ]
+        },
+        "url": "{{base_url}}/api/token/"
+      }
+    },
+    {
+      "name": "Q9 - Authenticated Bookings Request",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/bookings/"
+      }
+    },
+    {
+      "name": "Q10 - Cancel Booking",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"cancelled\"\n}"
+        },
+        "url": "{{base_url}}/api/v1/bookings/2/"
+      }
+    },
+    {
+      "name": "Q11 - Vaccination Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/summary/"
+      }
+    }
+  ]
+}
