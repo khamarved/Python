@@ -1,0 +1,51 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<div class="container">
+    <h2>My Bookings</h2>
+
+    {% if bookings %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>PG Name</th>
+                    <th>Locality</th>
+                    <th>Token Amount</th>
+                    <th>Status</th>
+                    <th>Booking Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.pg.name }}</td>
+
+                        <td>
+                            {{ booking.pg.locality.name }},
+                            {{ booking.pg.locality.city }}
+                        </td>
+
+                        <td>₹{{ booking.token_amount }}</td>
+
+                        <td>{{ booking.get_status_display }}</td>
+
+                        <td>{{ booking.created_at|date:"d M Y, h:i A" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <p>You have not made any bookings yet.</p>
+
+        <a href="{% url 'pg_list' %}">Explore PGs</a>
+
+    {% endif %}
+</div>
+
+{% endblock %}

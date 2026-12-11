@@ -1,19 +1,18 @@
 
 import random
+from datetime import timedelta
 
 from django.conf import settings
 from django.core.mail import send_mail
 from django.contrib.auth import logout, login
-from django.contrib.auth.forms import (
-    AuthenticationForm,
-    SetPasswordForm
-)
+from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm
 from django.contrib.auth.models import User, Group
 from django.contrib.auth.decorators import login_required
 from django.db.models import Sum
 from django.shortcuts import render, redirect
+from django.utils import timezone
 
-from listings.models import PG
+from listings.models import PG, Booking
 
 from .models import Profile
 from .sms import send_sms
@@ -25,35 +24,41 @@ from .forms import (
 )
 
 
+# ---------------- SIGNUP ----------------
+
 def signup(request):
+
     if request.method == 'POST':
         form = SignupForm(request.POST)
 
         if form.is_valid():
-            user = form.save()
+            user = form.save(commit=False)
+            user.email = form.cleaned_data['email']
+            user.save()
 
             role = form.cleaned_data['role']
-
-            group, created = Group.objects.get_or_create(
-                name=role
-            )
-
+            group, created = Group.objects.get_or_create(name=role)
             user.groups.add(group)
 
-            return redirect('/')
+            Profile.objects.get_or_create(
+                user=user,
+                defaults={
+                    'full_name': user.username,
+                    'phone': ''
+                }
+            )
+
+            return redirect('login')
 
     else:
         form = SignupForm()
 
-    return render(
-        request,
-        'members/signup.html',
-        {'form': form}
-    )
+    return render(request, 'members/signup.html', {'form': form})
 
+
+# ---------------- LOGIN ----------------
 
 def login_view(request):
-    next_url = request.GET.get('next', '/')
 
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
@@ -61,143 +66,135 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
-
-            return redirect(next_url)
+            return redirect('dashboard')
 
     else:
-        form = AuthenticationForm()
+        form = AuthenticationForm(request)
 
-    return render(
-        request,
-        'members/login.html',
-        {
-            'form': form,
-            'next': next_url
-        }
-    )
+    return render(request, 'members/login.html', {'form': form})
 
+
+# ---------------- LOGOUT ----------------
 
 def logout_view(request):
-    logout(request)
-    return redirect('/')
 
+    logout(request)
+    return redirect('home')
+
+
+# ---------------- FORGOT PASSWORD ----------------
 
 def forgot_password(request):
+
     if request.method == 'POST':
         form = ForgotPasswordForm(request.POST)
 
         if form.is_valid():
             email = form.cleaned_data['email']
 
-            user = User.objects.filter(email=email).first()
+            try:
+                user = User.objects.get(email=email)
 
-            request.session.pop('otp', None)
-            request.session.pop('email', None)
-            request.session.pop('tries', None)
-            request.session.pop('otp_verified', None)
+                otp = str(random.randint(100000, 999999))
 
-            if user:
-                otp = random.randint(100000, 999999)
+                request.session['reset_user_id'] = user.id
+                request.session['reset_otp'] = otp
+                request.session['otp_created_at'] = timezone.now().isoformat()
+                request.session['otp_attempts'] = 0
 
-                request.session['otp'] = otp
-                request.session['email'] = email
-                request.session['tries'] = 0
-
-                request.session.set_expiry(
-                    settings.OTP_VALIDITY_SECONDS
-                )
-
-                verification_link = request.build_absolute_uri(
-                    '/members/verify-otp/'
-                )
-
-                # Send OTP through email
                 send_mail(
-                    'StayNest Password Reset OTP',
-                    f"Your password reset OTP is: {otp}\n\n"
-                    f"Verify your OTP using this link:\n"
-                    f"{verification_link}\n\n"
-                    f"This OTP is valid for 5 minutes.",
-                    None,
-                    [email],
-                    fail_silently=False,
+                    subject='StayNest Password Reset OTP',
+                    message=f'Your StayNest password reset OTP is {otp}. It is valid for 5 minutes.',
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[user.email],
+                    fail_silently=False
                 )
 
-                # Send OTP through registered phone number
-                profile = Profile.objects.filter(user=user).first()
+                try:
+                    profile = Profile.objects.get(user=user)
 
-                if profile and profile.phone:
-                    send_sms(
-                        profile.phone,
-                        f"Your StayNest password reset OTP is {otp}. "
-                        f"It is valid for 5 minutes."
-                    )
+                    if profile.phone:
+                        send_sms(
+                            profile.phone,
+                            f'Your StayNest password reset OTP is {otp}.'
+                        )
 
-            return redirect('/members/verify-otp/')
+                except Profile.DoesNotExist:
+                    pass
+
+                return redirect('verify_otp')
+
+            except User.DoesNotExist:
+                form.add_error('email', 'No account found with this email address.')
 
     else:
         form = ForgotPasswordForm()
 
-    return render(
-        request,
-        'members/forgot_password.html',
-        {'form': form}
-    )
+    return render(request, 'members/forgot_password.html', {'form': form})
 
 
+# ---------------- VERIFY OTP ----------------
 
 def verify_otp(request):
-    if 'otp' not in request.session or 'email' not in request.session:
-        return redirect('/members/forgot/')
+
+    user_id = request.session.get('reset_user_id')
+    saved_otp = request.session.get('reset_otp')
+    created_at = request.session.get('otp_created_at')
+
+    if not user_id or not saved_otp or not created_at:
+        return redirect('forgot_password')
+
+    try:
+        otp_time = timezone.datetime.fromisoformat(created_at)
+
+        if timezone.now() - otp_time > timedelta(minutes=5):
+            request.session.flush()
+            return redirect('forgot_password')
+
+    except (ValueError, TypeError):
+        request.session.flush()
+        return redirect('forgot_password')
 
     if request.method == 'POST':
         form = OTPVerificationForm(request.POST)
 
         if form.is_valid():
+
+            attempts = request.session.get('otp_attempts', 0)
+
+            if attempts >= 3:
+                request.session.flush()
+                return redirect('forgot_password')
+
             entered_otp = form.cleaned_data['otp']
-            saved_otp = request.session.get('otp')
 
-            if entered_otp == str(saved_otp):
+            if entered_otp == saved_otp:
                 request.session['otp_verified'] = True
-                return redirect('/members/reset/')
+                return redirect('reset_password')
 
-            else:
-                tries = request.session.get('tries', 0) + 1
-                request.session['tries'] = tries
-
-                if tries >= 3:
-                    request.session.pop('otp', None)
-                    request.session.pop('email', None)
-                    request.session.pop('tries', None)
-                    request.session.pop('otp_verified', None)
-
-                    return redirect('/members/forgot/')
-
-                form.add_error(
-                    'otp',
-                    f'Invalid OTP. {3 - tries} attempts remaining.'
-                )
+            request.session['otp_attempts'] = attempts + 1
+            form.add_error('otp', 'Invalid OTP. Please try again.')
 
     else:
         form = OTPVerificationForm()
 
-    return render(
-        request,
-        'members/verify_otp.html',
-        {'form': form}
-    )
+    return render(request, 'members/verify_otp.html', {'form': form})
 
+
+# ---------------- RESET PASSWORD ----------------
 
 def reset_password(request):
-    if not request.session.get('otp_verified'):
-        return redirect('/members/forgot/')
 
-    email = request.session.get('email')
-    user = User.objects.filter(email=email).first()
+    user_id = request.session.get('reset_user_id')
 
-    if not user:
+    if not user_id or not request.session.get('otp_verified'):
+        return redirect('forgot_password')
+
+    try:
+        user = User.objects.get(id=user_id)
+    except User.DoesNotExist:
         request.session.flush()
-        return redirect('/members/forgot/')
+        return redirect('forgot_password')
 
     if request.method == 'POST':
         form = SetPasswordForm(user, request.POST)
@@ -205,23 +202,25 @@ def reset_password(request):
         if form.is_valid():
             form.save()
             request.session.flush()
-
-            return redirect('/members/login/')
+            return redirect('login')
 
     else:
         form = SetPasswordForm(user)
 
-    return render(
-        request,
-        'members/reset_password.html',
-        {'form': form}
-    )
+    return render(request, 'members/reset_password.html', {'form': form})
 
+
+# ---------------- PROFILE EDIT ----------------
 
 @login_required
 def profile_edit(request):
+
     profile, created = Profile.objects.get_or_create(
-        user=request.user
+        user=request.user,
+        defaults={
+            'full_name': request.user.username,
+            'phone': ''
+        }
     )
 
     if request.method == 'POST':
@@ -233,7 +232,7 @@ def profile_edit(request):
 
         if form.is_valid():
             form.save()
-            return redirect('/members/profile/')
+            return redirect('dashboard')
 
     else:
         form = ProfileForm(instance=profile)
@@ -241,20 +240,33 @@ def profile_edit(request):
     return render(
         request,
         'members/profile_edit.html',
-        {'form': form}
+        {
+            'form': form,
+            'profile': profile
+        }
     )
 
+
+# ---------------- DASHBOARD ----------------
 
 @login_required
 def dashboard(request):
 
+    profile, created = Profile.objects.get_or_create(
+        user=request.user,
+        defaults={
+            'full_name': request.user.username,
+            'phone': ''
+        }
+    )
+
     if request.user.groups.filter(name='Owner').exists():
 
-        pgs = PG.objects.filter(
-            owner=request.user
-        ).select_related('locality')
+        owner_pgs = PG.objects.filter(owner=request.user)
 
-        total_beds = pgs.aggregate(
+        total_pgs = owner_pgs.count()
+
+        total_beds = owner_pgs.aggregate(
             total=Sum('available_beds')
         )['total'] or 0
 
@@ -262,16 +274,20 @@ def dashboard(request):
             request,
             'members/owner_dashboard.html',
             {
-                'pgs': pgs,
+                'profile': profile,
+                'pgs': owner_pgs,
+                'total_pgs': total_pgs,
                 'total_beds': total_beds
             }
         )
 
     else:
 
-        pgs = PG.objects.filter(
+        cheapest_pgs = PG.objects.filter(
             available_beds__gt=0
-        ).select_related('locality').order_by(
+        ).select_related(
+            'locality'
+        ).order_by(
             'monthly_rent'
         )[:5]
 
@@ -279,6 +295,29 @@ def dashboard(request):
             request,
             'members/tenant_dashboard.html',
             {
-                'pgs': pgs
+                'profile': profile,
+                'cheapest_pgs': cheapest_pgs
             }
         )
+
+
+# ---------------- MODULE 20: MY BOOKINGS ----------------
+
+@login_required
+def my_bookings(request):
+
+    bookings = Booking.objects.filter(
+        tenant=request.user
+    ).select_related(
+        'pg__locality'
+    ).order_by(
+        '-created_at'
+    )
+
+    return render(
+        request,
+        'members/my_bookings.html',
+        {
+            'bookings': bookings
+        }
+    )

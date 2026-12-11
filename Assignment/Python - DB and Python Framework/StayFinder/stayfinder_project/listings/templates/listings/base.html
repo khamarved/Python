@@ -19,6 +19,8 @@
 
             {% if user.is_authenticated %}
 
+                <a href="{% url 'my_bookings' %}">My Bookings</a>
+
                 {% if profile and profile.photo %}
                     <img src="{{ profile.photo.url }}"
                          alt="Profile Photo"

@@ -1,6 +1,5 @@
-
 from django.contrib import admin
-from .models import Locality, PG
+from .models import Locality, PG, Booking
 
 
 @admin.register(Locality)
@@ -32,3 +31,22 @@ class PGAdmin(admin.ModelAdmin):
             return 'Standard'
         else:
             return 'Premium'
+
+
+@admin.register(Booking)
+class BookingAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'tenant',
+        'pg',
+        'token_amount',
+        'status',
+        'created_at',
+    )
+
+    list_filter = ('status',)
+
+    search_fields = (
+        'tenant__username',
+        'pg__name',
+    )

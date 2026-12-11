@@ -14,4 +14,7 @@ urlpatterns = [
     path('profile/', views.profile_edit, name='profile_edit'),
 
     path('dashboard/', views.dashboard, name='dashboard'),
+
+    # Module 20: My Bookings
+    path('bookings/', views.my_bookings, name='my_bookings'),
 ]

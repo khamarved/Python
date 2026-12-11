@@ -1,0 +1,93 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">Find Nearby PGs</h2>
+
+    <form method="GET" action="{% url 'nearby_pgs' %}" class="card p-3 mb-4">
+
+        <div class="mb-3">
+            <label class="form-label">Latitude</label>
+            <input type="text" name="lat" class="form-control"
+                   value="{{ lat }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Longitude</label>
+            <input type="text" name="lng" class="form-control"
+                   value="{{ lng }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Search Radius (KM)</label>
+            <input type="number" name="radius_km" class="form-control"
+                   value="{{ radius_km }}" min="0.1" step="any" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Find Nearby PGs
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+    {% else %}
+
+        <h4 class="mb-3">Nearby PG Results</h4>
+
+        {% if pgs %}
+            <div class="row">
+
+                {% for pg in pgs %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card h-100 p-3">
+
+                            <h5>{{ pg.name }}</h5>
+
+                            <p>
+                                <strong>Locality:</strong>
+                                {{ pg.locality.name }}
+                            </p>
+
+                            <p>
+                                <strong>Monthly Rent:</strong>
+                                ₹{{ pg.monthly_rent }}
+                            </p>
+
+                            <p>
+                                <strong>Available Beds:</strong>
+                                {{ pg.available_beds }}
+                            </p>
+
+                            <p>
+                                <strong>Distance:</strong>
+                                {{ pg.distance }} KM
+                            </p>
+
+                            <a href="{% url 'pg_detail' pg.pk %}"
+                               class="btn btn-outline-primary">
+                                View PG Details
+                            </a>
+
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                No PGs found within this radius.
+            </div>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

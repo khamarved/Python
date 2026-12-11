@@ -1,0 +1,223 @@
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<h1>Booking Details</h1>
+
+<div class="booking-details">
+
+    <h2>{{ pg.name }}</h2>
+
+    <p>
+        <strong>Locality:</strong>
+        {{ pg.locality.name }}, {{ pg.locality.city }}
+    </p>
+
+    <p>
+        <strong>Token Amount:</strong>
+        ₹{{ token_amount }}
+    </p>
+
+    <p>
+        <strong>Booking Status:</strong>
+        {{ status|title }}
+    </p>
+
+    <p>
+        <strong>Booking ID:</strong>
+        {{ booking.id }}
+    </p>
+
+    <p>
+        <strong>Booking Date:</strong>
+        {{ booking.created_at }}
+    </p>
+
+    {% if booking.status == 'pending' and pg.available_beds > 0 %}
+
+        <br>
+
+        <form id="razorpay-csrf-form">
+            {% csrf_token %}
+        </form>
+
+        <button
+            type="button"
+            id="payNowButton"
+            style="background:#3b5d50;
+                   color:white;
+                   padding:12px 25px;
+                   border:none;
+                   border-radius:5px;
+                   cursor:pointer;">
+            Pay Now ₹{{ token_amount }}
+        </button>
+
+        <p id="paymentMessage"></p>
+
+    {% elif booking.status == 'paid' %}
+
+        <p style="color:green;">
+            Payment completed successfully!
+        </p>
+
+    {% else %}
+
+        <p>No beds are currently available for payment.</p>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="{% url 'pg_list' %}">Back to PG List</a>
+
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const payButton = document.getElementById('payNowButton');
+
+    if (!payButton) {
+        return;
+    }
+
+    const message = document.getElementById('paymentMessage');
+    const csrfToken = document.querySelector(
+        '[name=csrfmiddlewaretoken]'
+    ).value;
+    let orderData;
+
+    async function prepareOrder() {
+        payButton.disabled = true;
+        message.textContent = 'Creating payment order...';
+        try {
+            const orderResponse = await fetch(
+                "{% url 'create_razorpay_order' booking.pk %}",
+                {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    }
+                }
+            );
+            const responseData = await orderResponse.json();
+
+            if (!orderResponse.ok || responseData.status !== 'success') {
+                throw new Error(
+                    responseData.message || 'Unable to create payment order.'
+                );
+            }
+
+            if (!responseData.key_id || !responseData.order_id) {
+                throw new Error('Payment gateway returned incomplete order details.');
+            }
+
+            orderData = responseData;
+            message.textContent = '';
+            payButton.disabled = false;
+        } catch (error) {
+            message.textContent =
+                error.message || 'Unable to create payment order. Please reload and try again.';
+        }
+    }
+
+    prepareOrder();
+
+    payButton.addEventListener('click', function () {
+        if (!orderData) {
+            return;
+        }
+
+        if (typeof Razorpay !== 'function') {
+            message.textContent =
+                'Payment gateway could not be loaded. Please reload and try again.';
+            return;
+        }
+
+        payButton.disabled = true;
+        message.textContent = 'Opening secure checkout...';
+
+        try {
+            const options = {
+                key: orderData.key_id,
+                amount: orderData.amount,
+                currency: orderData.currency,
+                name: orderData.name,
+                description: orderData.description,
+                order_id: orderData.order_id,
+                handler: async function (response) {
+                    message.textContent = 'Verifying payment...';
+
+                    try {
+                        const verifyResponse = await fetch(
+                            "{% url 'verify_razorpay_payment' %}",
+                            {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': csrfToken
+                                },
+                                body: JSON.stringify({
+                                    booking_id: orderData.booking_id,
+                                    razorpay_order_id:
+                                        response.razorpay_order_id,
+                                    razorpay_payment_id:
+                                        response.razorpay_payment_id,
+                                    razorpay_signature:
+                                        response.razorpay_signature
+                                })
+                            }
+                        );
+                        const verifyData = await verifyResponse.json();
+
+                        if (!verifyResponse.ok || verifyData.status !== 'success') {
+                            throw new Error(
+                                verifyData.message || 'Payment verification failed.'
+                            );
+                        }
+
+                        message.textContent =
+                            'Payment successful! Refreshing booking details...';
+                        window.location.reload();
+                    } catch (error) {
+                        message.textContent =
+                            error.message || 'Payment verification failed.';
+                        payButton.disabled = false;
+                    }
+                },
+                modal: {
+                    ondismiss: function () {
+                        message.textContent =
+                            'Payment cancelled. You can try again.';
+                        payButton.disabled = false;
+                    }
+                },
+                theme: {
+                    color: '#3b5d50'
+                }
+            };
+
+            const razorpayCheckout = new Razorpay(options);
+            razorpayCheckout.on('payment.failed', function (response) {
+                message.textContent =
+                    response.error.description ||
+                    'Payment failed. Please try again.';
+                payButton.disabled = false;
+            });
+
+            razorpayCheckout.open();
+        } catch (error) {
+            message.textContent =
+                error.message || 'Error opening payment gateway. Please try again.';
+            payButton.disabled = false;
+        }
+    });
+});
+
+</script>
+
+{% endblock %}
