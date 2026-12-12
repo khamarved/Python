@@ -1,5 +1,7 @@
+
 from rest_framework import serializers
 from django.contrib.auth.models import User
+from .models import Venue
 
 
 class CitySerializer(serializers.Serializer):
@@ -8,14 +10,29 @@ class CitySerializer(serializers.Serializer):
     venue_count = serializers.IntegerField(min_value=0)
 
 
-# First version: Plain Serializer
-class OrganiserSerializer(serializers.Serializer):
-    id = serializers.IntegerField()
-    username = serializers.CharField()
-
-
-# Final version: ModelSerializer
 class OrganiserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ['id', 'username']
+
+
+
+class VenueSerializer(serializers.ModelSerializer):
+
+    class Meta:
+        model = Venue
+        fields = '__all__'
+
+    def validate_capacity(self, value):
+        if value < 10:
+            raise serializers.ValidationError(
+                "Capacity must be at least 10."
+            )
+        return value
+
+    def validate_price_per_day(self, value):
+        if value <= 0:
+            raise serializers.ValidationError(
+                "Price per day must be greater than 0."
+            )
+        return value

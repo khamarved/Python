@@ -1,8 +1,16 @@
-from fastapi import FastAPI
+
+from datetime import datetime, timezone
+from decimal import Decimal
+from typing import Literal
+
+from fastapi import FastAPI, status
+from pydantic import BaseModel, Field
+
 
 app = FastAPI(title="VenueVista Events API")
 
 
+# Cities Data
 cities = [
     {"name": "Ahmedabad", "state": "Gujarat", "venue_count": 12},
     {"name": "Mumbai", "state": "Maharashtra", "venue_count": 25},
@@ -13,6 +21,37 @@ cities = [
 ]
 
 
+# Temporary Venue Storage
+venues = []
+
+
+# Venue Pydantic Model
+class Venue(BaseModel):
+    name: str
+    city: str
+    venue_type: Literal["HALL", "LAWN", "TERRACE"]
+    capacity: int = Field(ge=10)
+    price_per_day: Decimal = Field(gt=0)
+    is_outdoor: bool = False
+    created_at: datetime = Field(
+        default_factory=lambda: datetime.now(timezone.utc)
+    )
+
+
+# GET Cities API
 @app.get("/cities")
 def get_cities():
     return cities
+
+
+# GET Venues API
+@app.get("/venues")
+def get_venues():
+    return venues
+
+
+# POST Venue API
+@app.post("/venues", status_code=status.HTTP_201_CREATED)
+def create_venue(venue: Venue):
+    venues.append(venue)
+    return venue
