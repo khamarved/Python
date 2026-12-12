@@ -1,4 +1,5 @@
-myenv/
+myenv/*
+!myenv/myproject/
 venv/
 .venv/
 __pycache__/

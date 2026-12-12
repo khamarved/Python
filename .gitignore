@@ -1,5 +1,4 @@
-myenv/
-**/myenv/
+/myenv/
 .env
 **/.env
 __pycache__/
