@@ -5,7 +5,10 @@ from rest_framework.routers import DefaultRouter, SimpleRouter
 from .views import (
     CityListView,
     VenueViewSet,
-    VenueFeedViewSet
+    VenueFeedViewSet,
+    venue_weather,
+    github_user,
+    price_hint
 )
 
 router = DefaultRouter()
@@ -18,4 +21,7 @@ urlpatterns = [
     path('cities/', CityListView.as_view(), name='city-list'),
     path('', include(router.urls)),
     path('', include(feed_router.urls)),
+    path('venue-weather/<int:venue_id>/', venue_weather, name='venue-weather'),
+    path('github/<str:username>/', github_user, name='github-user'),
+    path('price-hint/<int:venue_id>/', price_hint, name='price-hint'),
 ]

@@ -21,11 +21,10 @@ cities = [
 ]
 
 
-# Temporary Venue Storage
 venues = []
 
 
-# Venue Pydantic Model
+
 class Venue(BaseModel):
     name: str
     city: str
@@ -38,7 +37,6 @@ class Venue(BaseModel):
     )
 
 
-# GET Cities API
 @app.get("/cities")
 def get_cities():
     return cities
@@ -55,3 +53,20 @@ def get_venues():
 def create_venue(venue: Venue):
     venues.append(venue)
     return venue
+
+
+class PriceHintRequest(BaseModel):
+    capacity: int
+    is_outdoor: bool
+
+
+@app.post("/price-hint")
+def get_price_hint(data: PriceHintRequest):
+    suggested_price = (data.capacity * 150)
+
+    if data.is_outdoor:
+        suggested_price += 5000
+
+    return {
+        "suggested_price": suggested_price
+    }
