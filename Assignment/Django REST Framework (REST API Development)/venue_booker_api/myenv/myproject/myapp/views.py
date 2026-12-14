@@ -1,14 +1,17 @@
 
+from .permissions import IsOwnerOrReadOnly
+from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import viewsets, filters
 from rest_framework.pagination import CursorPagination, LimitOffsetPagination
-
+from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from .models import Venue
 from .serializers import CitySerializer, VenueSerializer
 
 
 class CityListView(APIView):
+    permission_classes = [AllowAny]
 
     def get(self, request):
         cities = [
@@ -32,12 +35,21 @@ class VenueLimitOffsetPagination(LimitOffsetPagination):
 class VenueViewSet(viewsets.ModelViewSet):
     queryset = Venue.objects.all().order_by('id')
     serializer_class = VenueSerializer
+    permission_classes = [IsAuthenticated, IsOwnerOrReadOnly]
 
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['name', 'city']
     ordering_fields = ['price_per_day', 'capacity', 'name']
 
     pagination_class = VenueLimitOffsetPagination
+
+    def get_permissions(self):
+        if self.action == 'destroy':
+            return [IsAdminUser()]
+        return [IsAuthenticated(), IsOwnerOrReadOnly()]
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
 
 
 class VenueCursorPagination(CursorPagination):

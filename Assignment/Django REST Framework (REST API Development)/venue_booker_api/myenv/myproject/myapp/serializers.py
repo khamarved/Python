@@ -16,12 +16,12 @@ class OrganiserSerializer(serializers.ModelSerializer):
         fields = ['id', 'username']
 
 
-
 class VenueSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Venue
         fields = '__all__'
+        read_only_fields = ['owner']
 
     def validate_capacity(self, value):
         if value < 10:
