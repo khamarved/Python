@@ -1,9 +1,11 @@
 
 from django.conf import settings
+from django.core.mail import send_mail
+from twilio.rest import Client
 from django.shortcuts import get_object_or_404
 import requests
 
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -13,7 +15,7 @@ from rest_framework.permissions import IsAuthenticated, IsAdminUser
 
 from .permissions import IsOwnerOrReadOnly
 from .models import Venue
-from .serializers import CitySerializer, VenueSerializer
+from .serializers import CitySerializer, VenueSerializer, EnquirySerializer
 
 
 class CityListView(APIView):
@@ -186,3 +188,48 @@ def price_hint(request, venue_id):
         "suggested_price": suggested_price,
         "difference": round(suggested_price - current_price, 2)
     })
+
+
+# Enquiry API - Module 6
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def create_enquiry(request, version):
+    serializer = EnquirySerializer(data=request.data)
+
+    if serializer.is_valid():
+        data = serializer.validated_data
+        venue = get_object_or_404(Venue, id=data['venue_id'])
+
+        # Send confirmation email
+        send_mail(
+            subject='Venue Enquiry Confirmation',
+            message=f"Your enquiry for {venue.name} has been received.",
+            from_email=None,
+            recipient_list=[data['email']],
+        )
+
+        # Send SMS using Twilio
+        try:
+            client = Client(
+                settings.TWILIO_ACCOUNT_SID,
+                settings.TWILIO_AUTH_TOKEN
+            )
+
+            client.messages.create(
+                body=f"Your enquiry for {venue.name} has been received.",
+                from_=settings.TWILIO_PHONE_NUMBER,
+                to=data['phone']
+            )
+
+        except Exception as e:
+            print(f"Twilio SMS failed: {e}")
+
+        return Response(
+            {
+                "success": True,
+                "message": "Enquiry received"
+            },
+            status=201
+        )
+
+    return Response(serializer.errors, status=400)
