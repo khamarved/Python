@@ -1,0 +1,417 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+
+<body class="starter-page-page">
+
+  <!-- Header -->
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+
+      <div class="container d-flex justify-content-center justify-content-md-between">
+
+
+
+        <div class="social-links d-none d-md-flex align-items-center">
+          <a href="#!" class="twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#!" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#!" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#!" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+
+      </div>
+
+    </div>
+    <!-- End Top Bar -->
+
+
+    <div class="branding d-flex align-items-center">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+
+        <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+          <h1 class="sitename">Spine &amp; Stride Physio</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+
+          <ul>
+
+            <li><a href="{% url 'index' %}">Home</a></li>
+
+            <li><a href="{% url 'about' %}">About</a></li>
+
+            <li><a href="{% url 'departments' %}">Departments</a></li>
+
+            <li><a href="{% url 'services' %}">Services</a></li>
+
+            <li><a href="{% url 'doctors' %}">Doctors</a></li>
+
+            <li class="dropdown">
+              <a href="#">
+                <span>More Pages</span>
+                <i class="bi bi-chevron-down toggle-dropdown"></i>
+              </a>
+
+              <ul>
+                <li><a href="{% url 'department_details' %}">Department Details</a></li>
+                <li><a href="{% url 'book' %}">book</a></li>
+              </ul>
+            </li>
+
+
+
+          </ul>
+
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+  <!-- End Header -->
+
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+
+      <div class="heading">
+
+        <div class="container">
+
+          <div class="row d-flex justify-content-center text-center">
+
+            <div class="col-lg-8">
+
+              <h1 class="heading-title">Physiotherapy &amp; Rehabilitation</h1>
+
+              <p class="mb-0">
+                Helping you move better, feel stronger and live healthier
+                through personalized physiotherapy and rehabilitation care.
+                Our goal is to support your recovery and improve your
+                everyday mobility.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <nav class="breadcrumbs">
+
+        <div class="container">
+
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Physiotherapy Care</li>
+          </ol>
+
+        </div>
+
+      </nav>
+
+    </div>
+    <!-- End Page Title -->
+
+
+    <!-- Introduction Section -->
+    <section id="starter-section" class="starter-section section">
+
+      <div class="container section-title" data-aos="fade-up">
+
+        <h2>Welcome to Spine &amp; Stride Physio</h2>
+
+        <p>
+          Personalized care for better movement and a healthier life.
+        </p>
+
+      </div>
+
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="row gy-4 align-items-center">
+
+          <div class="col-lg-6">
+
+            <h3>Your Journey Towards Better Movement Starts Here</h3>
+
+            <p>
+              At Spine &amp; Stride Physio, we focus on physiotherapy
+              and rehabilitation services that help individuals manage
+              pain, improve flexibility and regain physical strength.
+            </p>
+
+            <p>
+              Whether you are experiencing everyday muscle discomfort,
+              recovering from a sports injury or undergoing rehabilitation
+              after surgery, our treatment approach focuses on your
+              individual recovery needs.
+            </p>
+
+            <a href="{% url 'about' %}" class="btn btn-primary mt-3">
+              Learn More About Us
+            </a>
+
+          </div>
+
+
+          <div class="col-lg-6">
+
+            <img
+              src="{% static 'img/health/orthopedics-1.webp' %}"
+              alt="Physiotherapy treatment"
+              class="img-fluid rounded">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- End Introduction Section -->
+
+
+    <!-- Treatment Approach Section -->
+    <section class="section">
+
+      <div class="container section-title" data-aos="fade-up">
+
+        <h2>Our Treatment Approach</h2>
+
+        <p>
+          Supporting every step of your recovery with structured care.
+        </p>
+
+      </div>
+
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up">
+
+            <div class="service-item">
+
+              <div class="service-content">
+
+                <div class="service-overlay mb-3">
+                  <i class="fas fa-heartbeat"></i>
+                </div>
+
+                <h3>Pain Management</h3>
+
+                <p>
+                  Treatment focused on managing neck, back and shoulder
+                  discomfort while improving flexibility and movement.
+                </p>
+
+                <a href="{% url 'departments' %}" class="service-btn">
+                  <span>Explore Services</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="service-item">
+
+              <div class="service-content">
+
+                <div class="service-overlay mb-3">
+                  <i class="fas fa-person-running"></i>
+                </div>
+
+                <h3>Sports Rehabilitation</h3>
+
+                <p>
+                  Rehabilitation programs designed to support recovery
+                  from sports injuries and improve strength and mobility.
+                </p>
+
+                <a href="{% url 'departments' %}" class="service-btn">
+                  <span>Explore Services</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="service-item">
+
+              <div class="service-content">
+
+                <div class="service-overlay mb-3">
+                  <i class="fas fa-hospital-user"></i>
+                </div>
+
+                <h3>Post-Surgery Rehab</h3>
+
+                <p>
+                  Guided rehabilitation to support mobility, strength
+                  and functional recovery following surgery.
+                </p>
+
+                <a href="{% url 'departments' %}" class="service-btn">
+                  <span>Explore Services</span>
+                  <i class="fas fa-arrow-right"></i>
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- End Treatment Approach Section -->
+
+
+    <!-- Why Choose Us Section -->
+    <section class="section">
+
+      <div class="container section-title" data-aos="fade-up">
+
+        <h2>Why Choose Us?</h2>
+
+        <p>
+          A recovery-focused approach designed around your needs.
+        </p>
+
+      </div>
+
+
+      <div class="container">
+
+        <div class="row gy-4">
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up">
+
+            <div class="text-center p-3">
+
+              <i class="bi bi-person-check fs-1"></i>
+
+              <h4 class="mt-3">Personalized Care</h4>
+
+              <p>
+                Treatment plans based on individual needs and goals.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="text-center p-3">
+
+              <i class="bi bi-activity fs-1"></i>
+
+              <h4 class="mt-3">Movement Focus</h4>
+
+              <p>
+                Exercises and therapy to support better mobility.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+
+            <div class="text-center p-3">
+
+              <i class="bi bi-heart-pulse fs-1"></i>
+
+              <h4 class="mt-3">Recovery Support</h4>
+
+              <p>
+                Structured care throughout your rehabilitation journey.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+
+            <div class="text-center p-3">
+
+              <i class="bi bi-calendar-check fs-1"></i>
+
+              <h4 class="mt-3">Easy Booking</h4>
+
+              <p>
+                Schedule your physiotherapy appointment conveniently.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+    <!-- End Why Choose Us Section -->
+
+
+    <!-- Appointment Section -->
+    <section class="section">
+
+      <div class="container text-center" data-aos="fade-up">
+
+        <h2>Take the First Step Towards Recovery</h2>
+
+        <p>
+          Book your physiotherapy appointment and start working
+          towards better movement and strength.
+        </p>
+
+        <a href="{% url 'book' %}" class="btn btn-primary">
+          Book an Appointment
+        </a>
+
+      </div>
+
+    </section>
+    <!-- End Appointment Section -->
+
+  </main>
+
+{% endblock %}

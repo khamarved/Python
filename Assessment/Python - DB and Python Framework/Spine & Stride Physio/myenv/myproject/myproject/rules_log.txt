@@ -1,0 +1,4 @@
+T1: Rs. 1,800.00
+T2: Rs. 3,240.00
+T3: Rs. 2,650.00
+T4: Home visits are only for post-surgery rehab.

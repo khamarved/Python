@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Statistics | Spine & Stride Physio{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <h2>Booking Statistics</h2>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Service Type</th>
+                    <th>Total Bookings</th>
+                    <th>Total Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in service_types %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.total_bookings }}</td>
+                    <td>₹{{ item.total_amount|default_if_none:0|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4>Overall Summary</h4>
+
+        <p>Total Amount: ₹{{ summary.total|default_if_none:0|floatformat:2 }}</p>
+
+        <p>Average Amount: ₹{{ summary.average|default_if_none:0|floatformat:2 }}</p>
+
+    </div>
+</section>
+{% endblock %}

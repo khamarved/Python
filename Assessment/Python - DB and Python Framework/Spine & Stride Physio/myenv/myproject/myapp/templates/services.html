@@ -1,0 +1,131 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services | Spine & Stride Physio{% endblock %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title">
+    <div class="heading">
+        <div class="container text-center">
+            <h1>Our Physiotherapy Services</h1>
+            <p>
+                Explore our physiotherapy and rehabilitation services
+                designed to support your recovery.
+            </p>
+        </div>
+    </div>
+
+    <nav class="breadcrumbs">
+        <div class="container">
+            <ol>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li class="current">Services</li>
+            </ol>
+        </div>
+    </nav>
+</div>
+
+<!-- Services -->
+<section class="services section">
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <!-- Add Service -->
+            {% if perms.myapp.add_service %}
+            <div class="col-12">
+                <a href="{% url 'service_add' %}" class="btn btn-primary">
+                    Add New Service
+                </a>
+            </div>
+            {% endif %}
+
+            <!-- Database Services -->
+            {% for service in service_list %}
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item">
+                    <div class="service-content">
+
+                        <h3>{{ service.name }}</h3>
+
+                        <p>
+                            <strong>Service Code:</strong>
+                            {{ service.code }}
+                        </p>
+
+                        <p>
+                            <strong>Type:</strong>
+                            {{ service.service_type.name }}
+                        </p>
+
+                        {% if service.service_type.type_no == 1 %}
+                            <p>Physiotherapy for pain relief.</p>
+                            <strong>₹450 per session</strong>
+
+                        {% elif service.service_type.type_no == 2 %}
+                            <p>Sports injury rehabilitation.</p>
+                            <strong>₹600 per session</strong>
+                            <p>10% discount on 6 or more sessions.</p>
+
+                        {% elif service.service_type.type_no == 3 %}
+                            <p>Post-surgery rehabilitation.</p>
+                            <strong>₹900 first session</strong>
+                            <p>₹500 per subsequent session.</p>
+                        {% endif %}
+
+                        <br>
+
+                        <a href="{% url 'book' %}" class="service-btn">
+                            Book Appointment
+                        </a>
+
+                        <!-- Edit Service -->
+                        {% if perms.myapp.change_service %}
+                        <a href="{% url 'service_edit' service.pk %}"
+                           class="btn btn-warning">
+                            Edit
+                        </a>
+                        {% endif %}
+
+                        <!-- Delete Service -->
+                        {% if perms.myapp.delete_service %}
+                        <a href="{% url 'service_delete' service.pk %}"
+                           class="btn btn-danger">
+                            Delete
+                        </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <p>No services available.</p>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+<!-- Home Visit -->
+<section class="section">
+    <div class="container text-center">
+        <h2>Home Visit Physiotherapy</h2>
+
+        <p>
+            Home visits are available only for Post-Surgery Rehabilitation.
+            Additional charge: ₹250 per session.
+        </p>
+
+        <a href="{% url 'book' %}" class="btn btn-primary">
+            Book Home Visit
+        </a>
+    </div>
+</section>
+
+{% endblock %}

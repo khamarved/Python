@@ -1,0 +1,25 @@
+# Python virtual environment
+/myenv/Scripts/
+/myenv/Lib/
+/myenv/Include/
+/myenv/pyvenv.cfg
+/myenv/.gitignore
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Database and environment secrets
+*.sqlite3
+.env
+
+# Generated files
+/staticfiles/
+/myenv/myproject/staticfiles/
+tempCodeRunnerFile.*
+
+# Accidental root-level duplicate
+/rules/
+
+# Local screenshot artifact
+/Spine%20%26%20Stride%20Physio-book-page.webp

@@ -1,0 +1,124 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Appointment | Spine & Stride Physio{% endblock %}
+
+{% block content %}
+
+<!-- Page Title -->
+<div class="page-title">
+    <div class="heading">
+        <div class="container text-center">
+            <h1>Book Appointment</h1>
+            <p>
+                Begin your recovery journey with Spine &amp; Stride Physio.
+                Choose your service and provide your booking details.
+            </p>
+        </div>
+    </div>
+
+    <nav class="breadcrumbs">
+        <div class="container">
+            <ol>
+                <li><a href="{% url 'index' %}">Home</a></li>
+                <li class="current">Book Appointment</li>
+            </ol>
+        </div>
+    </nav>
+</div>
+
+<!-- Booking Form -->
+<section class="appointment section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="booking-wrapper">
+
+                    <div class="booking-header text-center">
+                        <h2>Schedule Your Appointment</h2>
+                        <p>Fill in the details below to book your session.</p>
+                    </div>
+
+                    <div class="appointment-form">
+
+                        {% if success %}
+                            <div class="alert alert-success">
+                                {{ success }}
+                            </div>
+                        {% endif %}
+
+                        <form method="POST" action="{% url 'book' %}">
+                            {% csrf_token %}
+
+                            {% if booking %}
+                            <div class="alert alert-success">
+                                Booking successful!<br>
+                                Booking Number: {{ booking.id }}<br>
+                                Amount: ₹{{ booking.amount|floatformat:2 }}
+                            </div>
+                            {% endif %}
+
+                            <div class="row gy-4">
+
+                                <div class="col-md-6">
+                                    <label>Full Name</label>
+                                    {{ form.name }}
+                                    {{ form.name.errors }}
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>Phone Number</label>
+                                    {{ form.phone }}
+                                    {{ form.phone.errors }}
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>Select Service</label>
+                                    {{ form.service }}
+                                    {{ form.service.errors }}
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>Appointment Date</label>
+                                    {{ form.date }}
+                                    {{ form.date.errors }}
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label>Number of Sessions</label>
+                                    {{ form.quantity }}
+                                    {{ form.quantity.errors }}
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        {{ form.home_visit }}
+                                        <label class="form-check-label">
+                                            Request Home Visit
+                                        </label>
+                                    </div>
+                                    {{ form.home_visit.errors }}
+                                </div>
+
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn-book">
+                                        Book Appointment
+                                    </button>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

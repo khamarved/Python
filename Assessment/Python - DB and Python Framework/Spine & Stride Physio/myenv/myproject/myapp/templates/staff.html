@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Staff - Manage Bookings</h2>
+
+    <form id="csrf-form">
+        {% csrf_token %}
+    </form>
+
+    <p id="message"></p>
+
+    <table class="table table-bordered table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Customer</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for booking in bookings %}
+            <tr id="booking-row-{{ booking.id }}">
+                <td>{{ booking.name }}</td>
+                <td>{{ booking.service.name }}</td>
+                <td>{{ booking.date }}</td>
+                <td>{{ booking.quantity }}</td>
+                <td>{{ booking.amount }}</td>
+
+                <td>
+                    <select class="form-select" id="status-{{ booking.id }}">
+                        <option value="Booked" {% if booking.status == 'Booked' %}selected{% endif %}>Booked</option>
+                        <option value="Done" {% if booking.status == 'Done' %}selected{% endif %}>Done</option>
+                        <option value="Cancelled" {% if booking.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                    </select>
+                    <small id="current-status-{{ booking.id }}">{{ booking.status }}</small>
+                </td>
+
+                <td>
+                    <button type="button" class="btn btn-primary"
+                        onclick="saveStatus({{ booking.id }})">
+                        Save
+                    </button>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="text-center">No bookings found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    async function saveStatus(bookingId) {
+        const status = document.getElementById(`status-${bookingId}`).value;
+        const csrfToken = document.querySelector(
+            '[name=csrfmiddlewaretoken]'
+        ).value;
+
+        const response = await fetch(
+            `/staff/${bookingId}/status/`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken
+                },
+                body: JSON.stringify({ status: status })
+            }
+        );
+
+        const data = await response.json();
+        const message = document.getElementById('message');
+
+        if (response.ok) {
+            document.getElementById(
+                `current-status-${bookingId}`
+            ).textContent = data.status;
+
+            message.textContent = `Booking ${data.id} status updated successfully.`;
+            message.className = 'text-success';
+        } else {
+            message.textContent = data.error || 'Unable to update status.';
+            message.className = 'text-danger';
+        }
+    }
+</script>
+{% endblock %}

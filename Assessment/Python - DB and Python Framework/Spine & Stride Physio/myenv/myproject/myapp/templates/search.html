@@ -1,0 +1,51 @@
+
+{% extends 'base.html' %}
+{% block title %}Search Bookings | Spine & Stride Physio{% endblock %}
+{% block content %}
+
+<section class="section">
+    <div class="container">
+
+        <h2>Search Bookings</h2>
+
+        <form method="GET" action="{% url 'search' %}" class="mb-4">
+            <input type="text" name="q" value="{{ query }}"
+                   class="form-control" placeholder="Search by name, phone or service">
+            <button type="submit" class="btn btn-primary mt-2">Search</button>
+        </form>
+
+        {% if bookings %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Booking No.</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.id }}</td>
+                        <td>{{ booking.name }}</td>
+                        <td>{{ booking.phone }}</td>
+                        <td>{{ booking.service.name }}</td>
+                        <td>{{ booking.date }}</td>
+                        <td>₹{{ booking.amount|floatformat:2 }}</td>
+                        <td>{{ booking.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% elif query %}
+            <p>No bookings found</p>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Spine & Stride Physio{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section id="hero" class="hero section">
+    <div class="container">
+        <div class="row gy-4 align-items-center">
+
+            <div class="col-lg-6">
+                <h1>Move Better. Feel Better. Live Better.</h1>
+
+                <p>
+                    Physiotherapy and rehabilitation care to help you
+                    recover from pain, restore movement and return to
+                    your daily activities.
+                </p>
+
+                <a href="{% url 'book' %}" class="btn-get-started">
+                    Book Appointment
+                </a>
+            </div>
+
+            <div class="col-lg-6">
+                <img src="{% static 'img/health/orthopedics-1.webp' %}"
+                     class="img-fluid"
+                     alt="Physiotherapy treatment">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Problem Section -->
+<section class="section">
+    <div class="container section-title">
+        <h2>How Can We Help You?</h2>
+        <p>
+            Pain, sports injuries and post-surgery recovery can affect
+            your daily life. Choose the right physiotherapy service
+            for your recovery needs.
+        </p>
+    </div>
+</section>
+
+<!-- Three Types of Services -->
+<section id="featured-services" class="featured-services section">
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+
+                    <h3>Pain Relief Therapy</h3>
+
+                    <p>
+                        Treatment for neck, back and shoulder pain
+                        to improve everyday movement.
+                    </p>
+
+                    <p><strong>₹450 per session</strong></p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-running"></i>
+                    </div>
+
+                    <h3>Sports Rehabilitation</h3>
+
+                    <p>
+                        Specialized rehabilitation for sports injuries,
+                        muscle recovery and better performance.
+                    </p>
+
+                    <p><strong>₹600 per session</strong></p>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-item position-relative">
+                    <div class="icon">
+                        <i class="fas fa-hospital-user"></i>
+                    </div>
+
+                    <h3>Post-Surgery Rehabilitation</h3>
+
+                    <p>
+                        Recovery programs after surgery to rebuild
+                        strength, flexibility and confidence.
+                    </p>
+
+                    <p><strong>₹900 first session</strong></p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="{% url 'services' %}" class="btn-get-started">
+                View All Services
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

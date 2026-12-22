@@ -1,0 +1,394 @@
+{% load static %}
+{% include 'header.html' %}
+{% block content %}
+
+<body class="service-details-page">
+
+  <!-- Header -->
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex justify-content-center justify-content-md-between">
+
+          <i class="bi bi-heart-pulse d-flex align-items-center">
+            <span>Physiotherapy & Rehabilitation Care</span>
+          </i>
+        </div>
+
+        <div class="social-links d-none d-md-flex align-items-center">
+          <a href="#!" class="twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#!" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#!" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#!" class="linkedin"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+
+        <a href="{% url 'index' %}" class="logo d-flex align-items-center">
+          <h1 class="sitename">Spine &amp; Stride Physio</h1>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'departments' %}">Departments</a></li>
+            <li><a href="{% url 'services' %}">Services</a></li>
+            <li><a href="{% url 'doctors' %}">Doctors</a></li>
+
+            <li class="dropdown">
+              <a href="#">
+                <span>More Pages</span>
+                <i class="bi bi-chevron-down toggle-dropdown"></i>
+              </a>
+              <ul>
+                <li><a href="{% url 'department_details' %}">Department Details</a></li>
+                <li><a href="#service-details-2" class="active">Service Details</a></li>
+                <li><a href="{% url 'book' %}">book</a></li>
+              </ul>
+            </li>
+
+
+          </ul>
+
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+    </div>
+
+  </header>
+  <!-- End Header -->
+
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+
+              <h1 class="heading-title">Our Physiotherapy Services</h1>
+
+              <p class="mb-0">
+                Personalized physiotherapy and rehabilitation programs designed
+                to reduce pain, restore movement, improve strength and help you
+                return to your everyday activities.
+              </p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li class="current">Service Details</li>
+          </ol>
+        </div>
+      </nav>
+
+    </div>
+    <!-- End Page Title -->
+
+
+    <!-- Service Details Section -->
+    <section id="service-details-2" class="service-details-2 section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+
+          <div class="col-lg-8 mx-auto text-center mb-5"
+               data-aos="fade-up" data-aos-delay="150">
+
+            <div class="service-header">
+
+              <div class="service-category">
+                <span>Physiotherapy & Rehabilitation</span>
+              </div>
+
+              <h2>Comprehensive Physiotherapy Care</h2>
+
+              <p class="lead">
+                Professional treatment plans for pain management, sports injuries
+                and post-surgery recovery, focused on improving your mobility
+                and quality of life.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- Main Service Details -->
+        <div class="row gy-4 align-items-center">
+
+          <div class="col-lg-5" data-aos="fade-right" data-aos-delay="200">
+
+            <div class="service-details">
+
+              <div class="detail-item">
+                <div class="icon-wrapper">
+                  <i class="bi bi-activity"></i>
+                </div>
+
+                <div class="content">
+                  <h4>Pain Relief Therapy</h4>
+
+                  <p>
+                    Targeted physiotherapy sessions for neck pain, back pain
+                    and shoulder discomfort to improve flexibility and
+                    everyday movement.
+                  </p>
+                </div>
+              </div>
+
+
+              <div class="detail-item">
+                <div class="icon-wrapper">
+                  <i class="bi bi-person-walking"></i>
+                </div>
+
+                <div class="content">
+                  <h4>Sports Rehabilitation</h4>
+
+                  <p>
+                    Structured rehabilitation programs for sports-related
+                    injuries, helping athletes rebuild strength, balance
+                    and functional movement.
+                  </p>
+                </div>
+              </div>
+
+
+              <div class="detail-item">
+                <div class="icon-wrapper">
+                  <i class="bi bi-heart-pulse"></i>
+                </div>
+
+                <div class="content">
+                  <h4>Post-Surgery Rehabilitation</h4>
+
+                  <p>
+                    Guided recovery programs after surgery to improve
+                    mobility, restore muscle strength and support
+                    a gradual return to daily activities.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+
+            <div class="service-visual">
+
+              <img
+                src="{% static 'img/health/neurology-2.webp' %}"
+                alt="Physiotherapy and rehabilitation treatment"
+                class="img-fluid">
+
+              <div class="visual-overlay">
+
+                <div class="stats-card">
+
+                  <div class="stat">
+                    <span class="number">3</span>
+                    <span class="label">Care Categories</span>
+                  </div>
+
+                  <div class="stat">
+                    <span class="number">6</span>
+                    <span class="label">Specialized Services</span>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+        <!-- End Main Service Details -->
+
+
+        <!-- Service Overview -->
+        <div class="row gy-4 mt-5">
+
+          <div class="col-12" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="service-overview">
+
+              <div class="row align-items-center">
+
+                <div class="col-lg-6">
+
+                  <h3>Why Choose Spine &amp; Stride Physio?</h3>
+
+                  <p>
+                    We focus on understanding your individual needs and
+                    providing structured physiotherapy care. Our treatment
+                    approach aims to reduce discomfort, improve movement
+                    and support your recovery journey.
+                  </p>
+
+                  <div class="features-grid">
+
+                    <div class="feature">
+                      <i class="bi bi-person-check"></i>
+                      <span>Personalized Treatment Plans</span>
+                    </div>
+
+                    <div class="feature">
+                      <i class="bi bi-calendar-check"></i>
+                      <span>Planned Therapy Sessions</span>
+                    </div>
+
+                    <div class="feature">
+                      <i class="bi bi-activity"></i>
+                      <span>Movement & Strength Training</span>
+                    </div>
+
+                    <div class="feature">
+                      <i class="bi bi-heart-pulse"></i>
+                      <span>Recovery-Focused Care</span>
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <div class="col-lg-6">
+
+                  <div class="treatment-areas">
+
+                    <h4>Our Treatment Services</h4>
+
+                    <div class="condition-tags">
+
+                      <span class="tag">Neck &amp; Back Relief</span>
+                      <span class="tag">Shoulder Relief</span>
+                      <span class="tag">Cricket Injury Rehab</span>
+                      <span class="tag">Runner's Knee Rehab</span>
+                      <span class="tag">Knee Replacement Rehab</span>
+                      <span class="tag">Fracture Rehabilitation</span>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+        <!-- End Service Overview -->
+
+
+        <!-- Action Cards -->
+        <div class="row gy-4 mt-5">
+
+          <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+
+            <div class="action-card primary">
+
+              <div class="card-header">
+                <i class="bi bi-calendar-check"></i>
+                <h4>Book an Appointment</h4>
+              </div>
+
+              <p>
+                Schedule a physiotherapy consultation and begin your
+                recovery journey.
+              </p>
+
+              <div class="card-footer">
+                <a href="{% url 'book' %}" class="btn-action">
+                  Book Now
+                </a>
+                <span class="availability">Appointment Booking</span>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+
+            <div class="action-card secondary">
+
+              <div class="card-header">
+                <i class="bi bi-telephone"></i>
+                <h4>Contact Our Clinic</h4>
+              </div>
+
+              <p>
+                Have questions about our physiotherapy services?
+                Get in touch with our clinic.
+              </p>
+
+
+
+            </div>
+
+          </div>
+
+
+          <div class="col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+
+            <div class="action-card tertiary">
+
+              <div class="card-header">
+                <i class="bi bi-hospital"></i>
+                <h4>Explore Departments</h4>
+              </div>
+
+              <p>
+                Learn more about our physiotherapy treatment
+                categories and available services.
+              </p>
+
+              <div class="card-footer">
+                <a href="{% url 'departments' %}" class="btn-action">
+                  View Departments
+                </a>
+                <span class="availability">Our Treatment Areas</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+        <!-- End Action Cards -->
+
+      </div>
+
+    </section>
+    <!-- End Service Details Section -->
+
+  </main>
+
+{% endblock %}

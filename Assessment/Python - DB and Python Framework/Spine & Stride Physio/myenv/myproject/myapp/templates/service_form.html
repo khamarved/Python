@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Manage Service | Spine & Stride Physio{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="container">
+
+        <h2>Manage Service</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-primary">Save Service</button>
+        </form>
+
+    </div>
+</section>
+{% endblock %}
