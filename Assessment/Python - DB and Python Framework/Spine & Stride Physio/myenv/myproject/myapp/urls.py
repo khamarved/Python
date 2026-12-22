@@ -24,4 +24,5 @@ urlpatterns = [
     path('services/<int:pk>/delete/', views.service_delete, name='service_delete'),
     path('staff/', views.staff, name='staff'),
     path('staff/<int:pk>/status/', views.update_booking_status, name='update_booking_status'),
+    path('signup/', views.user_signup, name='signup'),
 ]

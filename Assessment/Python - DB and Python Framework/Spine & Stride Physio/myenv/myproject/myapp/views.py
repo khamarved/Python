@@ -2,8 +2,7 @@ import json
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.contrib.auth import login, logout
-from django.contrib.auth.forms import AuthenticationForm
-from rules.pricing import amount
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.shortcuts import get_object_or_404
 from .models import Service
 from django.contrib.auth.decorators import login_required, permission_required
@@ -206,3 +205,15 @@ def update_booking_status(request, pk):
         'status': booking.status,
         'amount': str(booking.amount)
     })
+
+def user_signup(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'signup.html', {'form': form})
